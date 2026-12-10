@@ -38,9 +38,9 @@ COPY . .
 RUN mkdir -p apps/tauri/src \
     && echo "fn main() {}" > apps/tauri/src/main.rs \
     && echo "fn main() {}" > apps/tauri/build.rs
-RUN --mount=type=cache,id=zeroclaw-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
-    --mount=type=cache,id=zeroclaw-cargo-git,target=/usr/local/cargo/git,sharing=locked \
-    --mount=type=cache,id=zeroclaw-web-target,target=/app/target,sharing=locked \
+RUN --mount=type=cache,id=s/cffabd4e-6095-407f-8281-42c1b333797c-zeroclaw-cargo-registry,target=/usr/local/cargo/registry,sharing=locked \
+    --mount=type=cache,id=s/cffabd4e-6095-407f-8281-42c1b333797c-zeroclaw-cargo-git,target=/usr/local/cargo/git,sharing=locked \
+    --mount=type=cache,id=s/cffabd4e-6095-407f-8281-42c1b333797c-zeroclaw-web-target,target=/app/target,sharing=locked \
     cargo web build
 
 # ── Stage 1: Build ────────────────────────────────────────────
